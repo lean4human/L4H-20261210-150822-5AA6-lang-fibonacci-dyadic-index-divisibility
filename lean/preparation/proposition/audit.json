@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The lower level n = 3 gives divisor 8 and index 6m. The allowed m = 0 gives Nat.fib 0 = 0 for every permitted n.",
+      "clause": "universal-dyadic-divisibility",
+      "conclusion": "The source asks for an affirmative nonnegative integral quotient. Lean asserts 2 ^ n ∣ Nat.fib (2 ^ (n - 2) * 3 * m), with the divisor first.",
+      "definitions": "The expression Nat.fib (2 ^ (n - 2) * 3 * m) applies the standard Fibonacci function to exactly the product in the OEIS index.",
+      "dependencies": "The target depends on Mathlib’s natural powers, multiplication, subtraction, Fibonacci function and divisibility. All occur at the indicated natural indices.",
+      "hypotheses": "The explicit bound 3 ≤ n recovers the allowed levels and makes n - 2 agree with ordinary subtraction. The natural type of m encodes m ≥ 0.",
+      "nonvacuity": "The explicit pair n = 3 and m = 1 satisfies the domain and tests a positive Fibonacci index, in addition to the allowed zero multiplier.",
+      "quantifiers": "Both n and m are universally quantified over the specified integer ranges. Lean represents them by natural numbers and requires 3 ≤ n.",
+      "scope_and_credit": "Wolfdieter Lang’s OEIS A319197 COMMENTS first sentence gives this dyadic clause. The complete affirmative proof is the fixed declaration by Trureturing.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero initial value is used at m = 0. The one initial value fixes the recurrence at the first step and is the standard Fibonacci convention.",
+      "clause": "fibonacci-definition",
+      "conclusion": "The Lean Fibonacci application evaluates the sequence from the frozen assumptions at exactly the source index 2^(n-2) times 3 times m.",
+      "definitions": "The initial values F_0 = 0 and F_1 = 1 and the recurrence F_(k+2) = F_(k+1) + F_k identify the same sequence as Mathlib Nat.fib.",
+      "dependencies": "The frozen target obtains Nat.fib from Mathlib. Its natural initial values and addition recurrence supply the definition used in the proof obligation.",
+      "hypotheses": "The recurrence starts at k = 0 and the target index is a natural product. In the source statement n ≥ 3 and m ≥ 0 guarantee an admissible index.",
+      "nonvacuity": "The recurrence supplies a definite value at every natural index, including zero, and the admissible pair n = 3, m = 1 supplies index six.",
+      "quantifiers": "The frozen recurrence ranges over every integer k ≥ 0. Nat.fib has natural-number indices and uses that full recurrence domain.",
+      "scope_and_credit": "The OEIS source identifies Fibonacci as A000045 in FORMULA. The frozen README spells out the same convention, and the Lean target uses Mathlib Nat.fib.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The denominator at n = 3 is 8, and it is positive at every larger level. The m = 0 case gives rational quotient zero and divisibility witness zero.",
+      "clause": "rational-quotient",
+      "conclusion": "With a the Fibonacci value and d = 2^n, a rational equality a/d = q for a natural q holds exactly when a = d*q. This gives the stated divisibility.",
+      "definitions": "A natural divisor d divides a natural value a when a = d times a natural witness. For positive d this is equivalent to a/d being a nonnegative integer in the rationals.",
+      "dependencies": "The correspondence uses positivity of the denominator, the embedding of natural numbers into the rationals, and the standard meaning of natural divisibility.",
+      "hypotheses": "For every allowed n, the denominator 2^n is strictly positive. The natural Fibonacci value has a nonnegative image in the rational numbers.",
+      "nonvacuity": "The lower bounds allow n = 3 and m = 1, with positive denominator and positive Fibonacci index. The quotient convention applies also at value zero.",
+      "quantifiers": "At every allowed n and m, quotient integrality asks for some nonnegative integer q. Natural divisibility quantifies over exactly such witnesses.",
+      "scope_and_credit": "The quotient in Lang’s first COMMENT has denominator 2^n. The fixed Trureturing declaration proves the natural divisibility corresponding to this quotient.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "444a862ed9b2c7810a5d3cf0c7f37d67794da4bcc7e6169316d28a08c7c70ebc",
+  "repository": "lean4human/L4H-20261210-150822-5AA6-lang-fibonacci-dyadic-index-divisibility",
+  "reviewer_operation": "site-review-jDFduz4hOFo5cRSrDj7VbwOO7Yuq2i8PYtWKimT1YQU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README copies the first COMMENTS sentence of OEIS A319197 as a universal quotient question and supplies the Fibonacci and rational-division conventions. Target.lean expresses the same divisor, index, level and multiplier bounds, including m = 0. The later full-product conjecture has its own source coordinates at COMMENTS and FORMULA, and the cited Trureturing declaration proves the entire dyadic clause.",
+  "source_digest": "fc70d0c9cd0ce48c5276853bc46e33f03e26718104b25aad7aaa92905e9aefba",
+  "target_id": "proposition"
+}
