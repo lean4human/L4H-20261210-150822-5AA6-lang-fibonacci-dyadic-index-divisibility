@@ -24,6 +24,30 @@
           "value": "对每一级 $n$，该断言给出一个适用于所有乘数 $m$ 的二的幂因子。这是 Lang 的斐波那契数因子分解猜想中关于二的幂整除的断言。"
         }
       },
+      "review": {
+        "boundary_cases": "At n = 3 the index is 6m and the divisor is 8. With m = 0 the Fibonacci index is zero and the divisibility witness is zero.",
+        "correspondence": {
+          "conclusion": "The natural-number divisor 2^n appears on the left of ∣ and the Fibonacci value on the right. This is the affirmative proposition asked by Lang.",
+          "correspondence": "Since 2^n is positive, a nonnegative integer rational quotient is equivalent to the existence of a natural multiplier whose product with 2^n is the Fibonacci value.",
+          "definitions": "Nat.fib has the frozen initial values zero and one and the same addition recurrence on all natural indices. The index in the target is the product of 2^(n-2), 3, and m.",
+          "hypotheses": "The original and frozen inequalities n ≥ 3 and m ≥ 0 for integers become a natural-number pair with the explicit hypothesis 3 ≤ n.",
+          "reviewer": "site-review-jDFduz4hOFo5cRSrDj7VbwOO7Yuq2i8PYtWKimT1YQU",
+          "scope": "This target covers the first COMMENTS sentence of A319197. The source gives a separate full-product conjecture in the same paragraph and in FORMULA.",
+          "source_statement": "OEIS A319197 COMMENTS first sentence asks whether Fibonacci(2^(n-2)*3*m)/(2^n) is a nonnegative integer for every n at least 3 and m at least 0."
+        },
+        "dependencies": "The target uses Mathlib’s natural-number Fibonacci function, arithmetic and divisibility. The matching proof is the fixed Trureturing declaration cited in the publication.",
+        "domains": "The integer ranges n ≥ 3 and m ≥ 0 are represented faithfully by n m : ℕ with 3 ≤ n. The original quotient is interpreted in the rationals.",
+        "evidence": {
+          "audit_sha256": "646406c8950c10fcd7e0ee44b3be09b1dd584e84ebc77d1e7973af3cfba50aa9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "444a862ed9b2c7810a5d3cf0c7f37d67794da4bcc7e6169316d28a08c7c70ebc"
+        },
+        "nonvacuity": "The allowed domain includes n = 3, m = 0 and also n = 3, m = 1. The multiplier and level satisfy consistent lower bounds.",
+        "preparer": "site-publication-e2a4c05acb60fb5ff7c59700de81660459adac87",
+        "reviewer": "site-review-jDFduz4hOFo5cRSrDj7VbwOO7Yuq2i8PYtWKimT1YQU",
+        "source_sha256": "fc70d0c9cd0ce48c5276853bc46e33f03e26718104b25aad7aaa92905e9aefba",
+        "target_digest": "ef353e76c57724381b8c8e24ea303229f6dbf747ef4653075fc445f205503b2c"
+      },
       "source": {
         "authors": [
           "Wolfdieter Lang"
@@ -34,7 +58,7 @@
         "revision": "e2a4c05acb60fb5ff7c59700de81660459adac87",
         "sha256": "fc70d0c9cd0ce48c5276853bc46e33f03e26718104b25aad7aaa92905e9aefba"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ef353e76c57724381b8c8e24ea303229f6dbf747ef4653075fc445f205503b2c"
     }
   }
