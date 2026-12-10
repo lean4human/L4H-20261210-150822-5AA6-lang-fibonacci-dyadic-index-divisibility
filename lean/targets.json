@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-150822-5AA6-lang-fibonacci-dyadic-index-divisibility",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every pair of integers $n\\ge 3$ and $m\\ge 0$, is the quotient $\\frac{F_{2^{n-2}\\cdot 3\\cdot m}}{2^n}$ a nonnegative integer?",
+          "title": "Lang’s Fibonacci divisibility conjecture at dyadic indices (OEIS A319197)",
+          "value": "The assertion gives a power-of-two divisor uniform in the multiplier $m$ at each level $n$. It is the dyadic divisibility assertion in Lang’s conjectured Fibonacci factorization."
+        },
+        "zh": {
+          "statement": "对所有整数 $n\\ge 3$ 和 $m\\ge 0$，商 $\\frac{F_{2^{n-2}\\cdot 3\\cdot m}}{2^n}$ 是否为非负整数？",
+          "title": "Lang 的斐波那契数二进下标整除猜想（OEIS A319197）",
+          "value": "对每一级 $n$，该断言给出一个适用于所有乘数 $m$ 的二的幂因子。这是 Lang 的斐波那契数因子分解猜想中关于二的幂整除的断言。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Wolfdieter Lang"
+        ],
+        "locator": "OEIS A319197, COMMENTS, first sentence beginning “It appears that Fibonacci”. The AUTHOR field names Wolfdieter Lang and is dated 9 October 2018.",
+        "path": "README.md",
+        "prior_credit": "Wolfdieter Lang states the divisibility conjecturally in OEIS A319197. Tamás Lengyel gives the general exact 2-adic valuation of Fibonacci numbers in “The order of the Fibonacci and Lucas numbers”, The Fibonacci Quarterly 33 (1995). TrureTuring proves this OEIS assertion in the fixed Lean declaration cited below.",
+        "revision": "e2a4c05acb60fb5ff7c59700de81660459adac87",
+        "sha256": "fc70d0c9cd0ce48c5276853bc46e33f03e26718104b25aad7aaa92905e9aefba"
+      },
+      "state": "preparing",
+      "target_digest": "ef353e76c57724381b8c8e24ea303229f6dbf747ef4653075fc445f205503b2c"
+    }
+  }
 }
