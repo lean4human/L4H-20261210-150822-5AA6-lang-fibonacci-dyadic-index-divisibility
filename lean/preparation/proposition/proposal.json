@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every pair of integers $n\\ge 3$ and $m\\ge 0$, is the quotient $\\frac{F_{2^{n-2}\\cdot 3\\cdot m}}{2^n}$ a nonnegative integer?",
+      "id": "universal-dyadic-divisibility",
+      "lean_fragment": "∀ n m : ℕ, 3 ≤ n → 2 ^ n ∣ Nat.fib (2 ^ (n - 2) * 3 * m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Fibonacci numbers are defined by $F_0=0$, $F_1=1$ and $F_{k+2}=F_{k+1}+F_k$ for integers $k\\ge 0$.",
+      "id": "fibonacci-definition",
+      "lean_fragment": "Nat.fib (2 ^ (n - 2) * 3 * m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The fraction is taken in the rational numbers.",
+      "id": "rational-quotient",
+      "lean_fragment": "2 ^ n ∣ Nat.fib (2 ^ (n - 2) * 3 * m)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e2a4c05acb60fb5ff7c59700de81660459adac87",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target formalizes the nonnegative-integral rational quotient as natural-number divisibility. Trureturing’s fixed declaration proves the resulting universal statement, including zero multiplier.",
+      "credit": "The OEIS entry credits Wolfdieter Lang and dates the entry to 9 October 2018. The Trureturing archive credits Tamás Lengyel’s 1995 exact Fibonacci valuation theorem as prior literature. The fixed Trureturing declaration proves this specific dyadic statement.",
+      "motivation": "Lang’s OEIS entry asks for a power of two that divides the Fibonacci value uniformly in the multiplier at each level. The recorded target is the dyadic assertion in the first sentence of COMMENTS.",
+      "statement": "For every pair of integers $n\\ge 3$ and $m\\ge 0$, is the quotient $\\frac{F_{2^{n-2}\\cdot 3\\cdot m}}{2^n}$ a nonnegative integer?",
+      "title": "Lang’s Fibonacci divisibility conjecture at dyadic indices (OEIS A319197)"
+    },
+    "zh": {
+      "contribution": "Lean 将有理数商为非负整数表述为自然数整除。Trureturing 的固定声明证明了这一全称命题，乘数可以为零。",
+      "credit": "OEIS 条目署名 Wolfdieter Lang，日期为 2018 年 10 月 9 日。Trureturing 档案注明 Tamás Lengyel 于 1995 年给出的斐波那契数精确赋值定理。固定的 Trureturing 声明证明了这个二的幂整除命题。",
+      "motivation": "Lang 的 OEIS 条目在每一级寻找一个对所有乘数统一适用的二的幂因子。冻结目标对应 COMMENTS 栏首句的整除断言。",
+      "statement": "对所有整数 $n\\ge 3$ 和 $m\\ge 0$，商 $\\frac{F_{2^{n-2}\\cdot 3\\cdot m}}{2^n}$ 是否为非负整数？",
+      "title": "Lang 的斐波那契数二进下标整除猜想（OEIS A319197）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-150822-5AA6-lang-fibonacci-dyadic-index-divisibility",
+  "review_scope": {
+    "boundary_cases": "At n = 3 the index is 6m and the divisor is 8. With m = 0 the Fibonacci index is zero and the divisibility witness is zero.",
+    "correspondence": {
+      "conclusion": "The natural-number divisor 2^n appears on the left of ∣ and the Fibonacci value on the right. This is the affirmative proposition asked by Lang.",
+      "correspondence": "Since 2^n is positive, a nonnegative integer rational quotient is equivalent to the existence of a natural multiplier whose product with 2^n is the Fibonacci value.",
+      "definitions": "Nat.fib has the frozen initial values zero and one and the same addition recurrence on all natural indices. The index in the target is the product of 2^(n-2), 3, and m.",
+      "hypotheses": "The original and frozen inequalities n ≥ 3 and m ≥ 0 for integers become a natural-number pair with the explicit hypothesis 3 ≤ n.",
+      "reviewer": "site-review-jDFduz4hOFo5cRSrDj7VbwOO7Yuq2i8PYtWKimT1YQU",
+      "scope": "This target covers the first COMMENTS sentence of A319197. The source gives a separate full-product conjecture in the same paragraph and in FORMULA.",
+      "source_statement": "OEIS A319197 COMMENTS first sentence asks whether Fibonacci(2^(n-2)*3*m)/(2^n) is a nonnegative integer for every n at least 3 and m at least 0."
+    },
+    "dependencies": "The target uses Mathlib’s natural-number Fibonacci function, arithmetic and divisibility. The matching proof is the fixed Trureturing declaration cited in the publication.",
+    "domains": "The integer ranges n ≥ 3 and m ≥ 0 are represented faithfully by n m : ℕ with 3 ≤ n. The original quotient is interpreted in the rationals.",
+    "nonvacuity": "The allowed domain includes n = 3, m = 0 and also n = 3, m = 1. The multiplier and level satisfy consistent lower bounds.",
+    "preparer": "site-publication-e2a4c05acb60fb5ff7c59700de81660459adac87",
+    "reviewer": "site-review-jDFduz4hOFo5cRSrDj7VbwOO7Yuq2i8PYtWKimT1YQU",
+    "source_sha256": "fc70d0c9cd0ce48c5276853bc46e33f03e26718104b25aad7aaa92905e9aefba",
+    "target_digest": "ef353e76c57724381b8c8e24ea303229f6dbf747ef4653075fc445f205503b2c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Wolfdieter Lang"
+    ],
+    "locator": "OEIS A319197, COMMENTS, first sentence beginning “It appears that Fibonacci”. The AUTHOR field names Wolfdieter Lang and is dated 9 October 2018.",
+    "path": "README.md",
+    "prior_credit": "Wolfdieter Lang states the divisibility conjecturally in OEIS A319197. Tamás Lengyel gives the general exact 2-adic valuation of Fibonacci numbers in “The order of the Fibonacci and Lucas numbers”, The Fibonacci Quarterly 33 (1995). TrureTuring proves this OEIS assertion in the fixed Lean declaration cited below.",
+    "revision": "e2a4c05acb60fb5ff7c59700de81660459adac87",
+    "sha256": "fc70d0c9cd0ce48c5276853bc46e33f03e26718104b25aad7aaa92905e9aefba"
+  },
+  "source_digest": "fc70d0c9cd0ce48c5276853bc46e33f03e26718104b25aad7aaa92905e9aefba",
+  "sources": {
+    "README.md": {
+      "sha256": "fc70d0c9cd0ce48c5276853bc46e33f03e26718104b25aad7aaa92905e9aefba"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n m : ℕ, 3 ≤ n → 2 ^ n ∣ Nat.fib (2 ^ (n - 2) * 3 * m)\n",
+    "state": "preparing",
+    "target_digest": "ef353e76c57724381b8c8e24ea303229f6dbf747ef4653075fc445f205503b2c"
+  },
+  "target_id": "proposition"
+}
